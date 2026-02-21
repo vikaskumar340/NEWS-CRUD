@@ -1,0 +1,34 @@
+ <div class="container  d-flex justify-content-center align-items-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="text-left mb-4">Update Category</h4>
+
+                    <!-- form Errors -->
+                    <%- include('./errors/form_errors.ejs') %>
+                    <!-- form Errors -->
+
+                    <form method="post" action="/admin/update-category/<%- categoryRow._id %>">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" required="required" value="<%- categoryRow.name %>" class="form-control" placeholder="Enter category name" name="name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select name="status" id="status" class="form-control">
+                                <option value="1" <%- (categoryRow.status === "1") ? "selected" : "" %>>Active</option>
+                                <option value="0" <%- (categoryRow.status === "0") ? "selected" : "" %>  >In Active</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-primary">
+                                Update
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>

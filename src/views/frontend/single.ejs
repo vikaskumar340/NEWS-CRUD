@@ -1,0 +1,11 @@
+<div class="row">
+    <div class="col-md-12 text-center">
+        <img src="/uploads/<%- singleArticle.article_image %>" alt="" width="400" height="400">
+    </div>
+    <div class="col-md-12">
+        <h2><%- singleArticle.title %></h2>
+        <span><a href="/category/<%- singleArticle.category_id.slug %>"><%- singleArticle.category_id.name %></a></span>
+        <span><i class="fa fa-user"></i> <a href="/author/<%- singleArticle.auther_id._id %>"><%- singleArticle.auther_id.username %></a> </span>
+        <p><%- singleArticle.description %></p>
+    </div>
+</div>

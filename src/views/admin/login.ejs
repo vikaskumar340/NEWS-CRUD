@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container vh-100 d-flex justify-content-center align-items-center">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="text-center mb-4">Login</h4>
+                    <!-- form Errors -->
+                    <%- include('./errors/form_errors.ejs') %>
+                    <!-- form Errors -->
+
+
+                    <form method="post" action="/admin/login">
+                        <div class="mb-3">
+                            <label class="form-label">Email address</label>
+                            <input type="text" class="form-control" placeholder="Enter username" name="username">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" placeholder="Enter password" name="password">
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                Login
+                            </button>
+                        </div>
+                    </form>
+
+                    
+
+                    <div class="text-center mt-3">
+                        <small>
+                            Don’t have an account?
+                            <a href="#">Register</a>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="/js/bootstrap.min.js"></script>
+</body>
+</html>

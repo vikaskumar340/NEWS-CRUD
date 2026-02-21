@@ -1,0 +1,53 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <title>
+        <% if( typeof title !== "undefined") { %>
+                <%- title %>
+        <% }else { %> No Title  <% } %>
+
+    </title>
+    </head>
+    <body>
+        <div class="container">
+           
+            <header class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom">
+                <a href="/admin/dashboard" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none">
+                    <svg class="bi me-2" width="40" height="32"><use xlink:href="#bootstrap"/></svg>
+                    <span class="fs-4">Admin Panel</span>
+                </a>
+
+                <ul class="nav nav-pills">
+                    <li class="nav-item"><a href="/admin/dashboard" class="nav-link <%- (activeUrl == 'dashboard') ? 'active' : ''  %>" aria-current="page">Home</a></li>
+                    <li class="nav-item"><a href="/admin/category" class="nav-link <%- (activeUrl == 'category') ? 'active' : ''  %>">Category</a></li>
+                    
+                    <li class="nav-item"><a href="/admin/articles" class="nav-link <%- (activeUrl == 'article') ? 'active' : ''  %>">Article</a></li>
+                    <% if (  typeof role !== 'undefined'  &&  ['Admin', 'Superadmin'].includes(role)) { %> 
+                    <li class="nav-item"><a href="/admin/users" class="nav-link <%- (activeUrl == 'users') ? 'active' : ''  %>">User</a></li>
+                    <li class="nav-item"><a href="/admin/settings" class="nav-link <%- (activeUrl == 'settings') ? 'active' : '' %>">Settings</a></li>
+                    <li class="nav-item "><a href="#" class="nav-link  ">Comment</a></li>
+                    <% } %>
+                    <li class="nav-item"><a href="/admin/logout" class="nav-link">Logout</a></li>
+                </ul>
+            </header>
+            
+            <div class="main" style="min-height: 500px;">
+                <div class="row">
+                    <div class="col-md-12">
+                         <%- body %>
+                    </div>
+                     
+                </div>
+               
+            </div>
+
+            <div class="footer text-center row col-12 bg-gray">
+                <footer>Footer</footer>
+            </div>
+
+        </div>
+
+        <script src="/js/bootstrap.min.js"></script>
+
+    </body>
+</html>

@@ -1,0 +1,121 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="/css/bootstrap.min.css">
+        <link rel="stylesheet" href="/css/custom.css">
+    <title>
+        <% if( typeof title !== "undefined") { %>
+                <%- title %>
+        <% }else { %> No Title  <% } %>
+
+    </title>
+    </head>
+    <body>
+        <div class="container">
+            
+            <header class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom">
+                <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none">
+                    <svg class="bi me-2" width="40" height="32"><use xlink:href="#bootstrap"/></svg>
+                    <!-- <span class="fs-4">Simple header</span> -->
+                    <% if(siteSetting)  { %>
+                        <span class="fs-4"><%- siteSetting.web_title %></span>
+                        <% } else  { %>
+                            <span class="fs-4">Simple header</span>
+                            <% } %>
+                </a>
+
+
+
+                <ul class="nav nav-pills">
+                    <li class="nav-item"><a href="/" class="nav-link" aria-current="page">Home</a></li>
+                   
+                    <% if (typeof categoryList !== 'undefined' && categoryList.length > 0 ) {
+                        categoryList.forEach((cateRow) => { %>
+
+                        <li class="nav-item"><a href="/category/<%- cateRow.slug %>" class="nav-link"><%- cateRow.name %></a></li>
+
+                    <% }) } %>
+                    
+                   
+                </ul>
+            </header>
+            
+            <div class="main" style="min-height: 500px;">
+                <div class="row">
+                    <div class="col-md-9">
+                         <%- body %>
+                    </div>
+                     <div class="col-md-3 latest-article">
+
+                        <form class="d-flex" action="/search-url" method="get">
+                            <input class="form-control me-2" type="search" name="search" placeholder="Search" aria-label="Search">
+                            <button class="btn btn-outline-success" type="submit">Search</button>
+                        </form>
+
+                    
+                         
+
+
+                    <% if (typeof latestNews !== 'undefined' && latestNews.length > 0) { %>
+                        <div class="row">
+                            <% latestNews.forEach((latestArticle) => { %>
+                                <div class="col-12 mb-3">
+                                    <div class="card">
+                                        <div class="row g-0 align-items-center">
+                                            
+                                            <!-- Image -->
+                                            <div class="col-md-3">
+                                                <img 
+                                                    src="/uploads/<%- latestArticle.article_image %>" 
+                                                    class="img-fluid rounded-start" 
+                                                    alt="<%- latestArticle.title %>">
+                                            </div>
+
+                                            <!-- Content -->
+                                            <div class="col-md-9">
+                                                <div class="card-body">
+                                                    <h5 class="card-title">
+                                                        <%- latestArticle.title %>
+                                                    </h5>
+
+                                                    <p class="card-text mb-1">
+                                                        <%- latestArticle.description.substring(0, 30) %>...
+                                                    </p>
+
+                                                    <a href="/single/<%- latestArticle._id %>" class="btn btn-sm btn-primary">
+                                                        Read More
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        </div>
+                    <% } %>
+
+
+                            
+
+                    </div>
+
+                </div>
+               
+            </div>
+
+            <div class="footer text-center row col-12 bg-gray">
+                
+                <% if(siteSetting)  { %>
+                        <footer><%- siteSetting.footer_description %></footer>
+                        <% } else  { %>
+                            <footer>Footer</footer>
+                        <% } %>
+
+            </div>
+
+        </div>
+
+        <script src="/js/bootstrap.min.js"></script>
+
+    </body>
+</html>

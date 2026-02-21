@@ -1,0 +1,39 @@
+<%
+ 
+function  buildQuery(query, page) {
+    let params = new URLSearchParams(query);
+    params.set('page', page);
+    return '?' + params.toString();
+}
+
+if (typeof articleData !== 'udefined' && articleData.artilceList.length > 0 ) {
+
+
+
+let {prevPage = false, hasPrevPage = false, totalPages = 0, hasNextPage = false, nextPage = false, page = 1 } = articleData;
+%>
+
+<nav aria-label="">
+  <ul class="pagination">
+    <li class="page-item <%- (!hasPrevPage) ? 'disabled' : ''%>">
+      <a class="page-link" href="<%- buildQuery(query, prevPage) %>" tabindex="-1" aria-disabled="true">Previous</a>
+    </li>
+
+    <% for (let pgn = 1; pgn  <= totalPages; pgn++) { %>
+     <li class="page-item <%- (pgn === page) ? 'active' : '' %>" aria-current="page">
+      <a class="page-link" href="<%-  buildQuery(query, pgn) %>"><%- pgn %> </a>
+    </li>
+    <% } %>
+
+    <li class="page-item <%- (hasNextPage) ? '' : 'disabled'  %>">
+      <a class="page-link  " href="<%- buildQuery(query, nextPage)  %>">Next</a>
+    </li>
+   
+  
+  </ul>
+</nav>
+
+<% } %>
+
+
+<%# totalPages,pagingCounter,hasPrevPage,hasNextPage,prevPage,nextPage %>

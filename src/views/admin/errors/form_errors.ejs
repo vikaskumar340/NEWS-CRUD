@@ -1,0 +1,10 @@
+<% if (typeof errors != 'undefined' && (errors.length > 0) )  { %>
+        <div class="alert alert-danger">
+            <ul>
+                <% errors.forEach((fieldRow) => { %>
+                    <li><%- fieldRow.msg %></li>
+                <% }) %>
+            </ul>
+        </div>
+
+<% } %>

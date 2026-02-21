@@ -1,0 +1,50 @@
+
+<div class="text-end"><a href="add-article" class="btn btn-success">Add Article <%- role %></a></div>
+
+<table class="table table-striped table-bordered">
+  <thead>
+    <tr>
+        <th>SR .No</th>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Category Name</th>
+        <th>Auther</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (articles.length > 0 )  { 
+      articles.forEach((article, index) => { %> 
+        <tr>
+          <td><%- ++index %></td>
+          <td><img src="/upload/<%- article.article_image %>" alt="article image" height="150" width="150"></td>
+          <td><%- article.title %></td>
+          <td><%- article?.category_id?.name %></td>
+          <td><%- article?.auther_id?.username %></td>
+          <td><%- (article.status == '1') ? 'Active' : 'Inactive' %></td>
+          <td>
+            <a href="edit-article/<%- article._id %>" class="btn btn-sm btn-warning">Edit</a>
+            <button onclick="deleteArticle('<%- article._id %>')" class="btn btn-sm btn-danger">Delete</button>
+          </td>
+        </tr>
+      
+    <% }) } %>
+  </tbody>
+</table>
+
+<script>
+  async function deleteArticle(id) {
+    if(!confirm('Are you sure to delete article?')){
+      return false;
+    }
+    let response = await fetch(`delete-article/${id}`, {method : "DELETE"});
+    if(response.ok) {
+       window.location.reload();
+    }else {
+      alert('something went wrong');
+    }
+   
+    
+  }
+</script>

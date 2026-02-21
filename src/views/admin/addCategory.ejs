@@ -1,0 +1,33 @@
+ <div class=" d-flex justify-content-center align-items-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="text-left mb-4">Add Category</h4>
+
+                    <!-- form Errors -->
+                    <%- include('./errors/form_errors.ejs') %>
+                    <!-- form Errors -->
+                    <form method="post" action="/admin/category">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text"  required="required" class="form-control" placeholder="Enter category name" name="name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select name="" id="" class="form-control">
+                                <option value="1">Active</option>
+                                <option value="0">In Active</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-primary">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>

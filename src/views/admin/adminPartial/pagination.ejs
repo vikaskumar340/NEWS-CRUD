@@ -1,0 +1,18 @@
+<nav aria-label="...">
+  <ul class="pagination">
+    <li class="page-item <%- (!hasPrevPage) ? 'disabled' : ''%>">
+      <a class="page-link" href="?page=<%- prevPage %>" tabindex="-1" aria-disabled="true">Previous</a>
+    </li>
+   
+   <% for (let pgn=1; pgn  <= totalPages; pgn++) { %>
+     <li class="page-item <%- (pgn === page) ? 'active' : '' %>" aria-current="page">
+      <a class="page-link" href="?page=<%- pgn %>"><%- pgn %></a>
+    </li>
+
+    <% } %>
+    
+    <li class="page-item <%- (hasNextPage) ? '' : 'disabled'  %>">
+      <a class="page-link  " href="?page=<%- nextPage %>">Next</a>
+    </li>
+  </ul>
+</nav>

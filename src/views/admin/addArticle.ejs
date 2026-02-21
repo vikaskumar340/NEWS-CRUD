@@ -1,0 +1,64 @@
+ <div class=" d-flex justify-content-center align-items-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="text-left mb-4">Add Article</h4>
+
+                    <!-- form Errors -->
+                    <%- include('./errors/form_errors.ejs') %>
+                    <!-- form Errors -->
+
+                    <form method="post" action="/admin/add-article" enctype="multipart/form-data">
+                        <div class="mb-3">  
+                            <% if(errObj) { %>
+                                <div class="alert alert-<%- (errObj.type == 'ERROR') ? 'danger' : 'success' %>" > <%- errObj.msg %> </div>
+                            <% } %>    
+
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Title</label>
+                            <input type="text"  required="required" class="form-control" placeholder="Enter title" name="title">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                           <select name="category" class="form-control">
+                            <option value="">Select Category</option>
+                            <% if(categories.length > 0 ) {
+                                categories.forEach((cate) => {
+                                    %> 
+                                    
+                                    <option value="<%- cate._id %>"><%= cate.name %></option>
+                                    
+                               <%  })  } %>
+                           </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea required="required" placeholder="Enter Description here..." name="description" id="" cols="5" rows="3" class="form-control"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Article Image</label>
+                            <input type="file"  class="form-control"  name="article_image">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select name="status" id="status" class="form-control">
+                                <option value="1">Active</option>
+                                <option value="0">Inactive</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-primary">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>

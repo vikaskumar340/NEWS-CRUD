@@ -1,0 +1,19 @@
+<% if (typeof articleData !== 'udefined' && articleData.artilceList.length > 0 ) {
+    let {artilceList} = articleData;
+    %>
+    
+        <% artilceList.forEach((article) => { %>
+            <div class="row mb-2 border news-row"> 
+                <div class="col-md-4">
+                    <img src="/uploads/<%- article.article_image %>" alt="" height="200" width="100%">
+                </div>
+                <div class="col-md-8">
+                    <h3><%- article.title %></h3>
+                    <span><a href="/category/<%- article.category_id.slug %>"><%- article.category_id.name %></a></span>
+                    <span> <i class="fa fa-user"></i> <a href="/author/<%- article.auther_id._id %>"><%- article.auther_id.username.toUpperCase() %></a></span>
+                    <p><%- article.description.substr(0,30) %></p>
+                    <span><a href="/single/<%- article._id %>" class="btn bt-sm btn-primary">View More</a></span>
+                </div>
+            </div>
+        <% })%>
+    <% } %>

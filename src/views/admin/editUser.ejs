@@ -1,0 +1,39 @@
+ <div class=" d-flex justify-content-center align-items-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="text-left mb-4">Edit User</h4>
+                    <form method="post" action="/admin/update-user/<%- user._id %>">
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input type="text" value="<%- user.username %>"  required="required" class="form-control" readonly>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" value="<%- user.email %>" required="required" class="form-control" placeholder="Enter Email" name="email">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" placeholder="Enter password" name="password">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Role</label>
+                            <select name="role" id="role" class="form-control">
+                                <option value="Admin" <%- (user.role === 'Admin') ? "selected" : "" %>>Admin</option>
+                                <option value="Author" <%- (user.role === 'Author') ? "selected" : "" %>>Author</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-primary">
+                                Update
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>

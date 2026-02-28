@@ -1,4 +1,6 @@
 import express from 'express';
+import dotenv from 'dotenv';
+
 
 import connectDB from './config/db.js';
 import frontendRouter from './routes/frontendRoutes.js';
@@ -12,6 +14,13 @@ import compression from 'compression';
 import { fileURLToPath } from 'url';
 import path, { dirname } from 'path';
 import multer from 'multer';
+
+const env = process.env.NODE_ENV || 'development';
+dotenv.config({ path: `.env.${env === 'production' ? 'prod' : 'dev'}` });
+
+
+console.log("Environment:", process.env.NODE_ENV);
+console.log("Port:", process.env.PORT);
 
 const APP_PORT = process.env.PORT || 3006 ;
 

@@ -3,8 +3,7 @@ import categoryModel from '../models/categoryModel.js';
 import settingModel from '../models/settingModel.js';
 import nodeCache from 'node-cache';
 
-const myCache = new nodeCache();
-
+const myCache = new nodeCache({ stdTTL: 600 });
 const commonDetails = async (req, res , next ) => {
     try {
 
@@ -12,7 +11,7 @@ const commonDetails = async (req, res , next ) => {
         var siteSetting = myCache.get('siteSettingCache');
         var categoryList = myCache.get('categoryListCache');
         if (!latestNews && !siteSetting && !categoryList) {
-            console.log('set cache');
+            
             siteSetting = await settingModel.findOne().lean();
             latestNews = await articleModel.find()
                                     .populate("category_id","name slug")
